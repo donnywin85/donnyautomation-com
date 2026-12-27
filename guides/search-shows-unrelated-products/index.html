@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store search shows unrelated products: why, and what to change</title>
+<meta name="description" content="A search for water pump also shows the fuel pump. Why it happens, a one-minute check for your store, free changes that help, and what they cannot do.">
+<link rel="canonical" href="https://donnyautomation.com/guides/search-shows-unrelated-products/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://donnyautomation.com/guides/search-shows-unrelated-products/">
+<meta property="og:title" content="Store search shows unrelated products: why, and what to change">
+<meta property="og:description" content="Why it happens, a one-minute check for your store, and the free changes that help.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Your store search shows unrelated products. Here is why.","url":"https://donnyautomation.com/guides/search-shows-unrelated-products/","datePublished":"2026-12-27","author":{"@type":"Organization","name":"Donny Automation","url":"https://donnyautomation.com/"},"publisher":{"@type":"Organization","name":"Donny Automation","url":"https://donnyautomation.com/"}}
+</script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0d12; --panel:#12151d; --line:#232836;
+    --ink:#e8ecf4; --dim:#a3acbf; --faint:#7a8398; --accent:#7c9cff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover,a:focus-visible{border-bottom-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+       padding:18px 0;border-bottom:1px solid var(--line)}
+  .brand{font-weight:600;color:var(--ink)}
+  .bar nav{display:flex;gap:18px;font-size:15px}
+  .bar nav a{color:var(--dim)}
+  header.hero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--faint)}
+  h1{font-size:clamp(26px,4.6vw,36px);line-height:1.2;font-weight:600;margin:12px 0 14px;letter-spacing:-.02em}
+  .lede{color:var(--dim);font-size:18px;max-width:64ch}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:21px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:600;margin-top:22px}
+  p,li{color:var(--dim)}
+  p+p,ul+p,ol+p{margin-top:12px}
+  ul,ol{padding-left:22px;margin-top:10px}
+  li+li{margin-top:8px}
+  strong{color:var(--ink);font-weight:600}
+  .src{font-size:14px;color:var(--dim);margin-top:14px}
+  .scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+  th{color:var(--ink);font-weight:600;background:var(--panel)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-family:var(--mono);font-size:14px;color:var(--ink);white-space:nowrap}
+  footer{padding:32px 0 56px;color:var(--faint);font-size:13.5px}
+  footer p+p{margin-top:8px}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px}
+  @media(max-width:560px){body{font-size:16px}header.hero{padding:36px 0 24px}
+    table{min-width:0;font-size:13px}th,td{padding:8px 6px}td:first-child{font-size:12px;white-space:normal}}
+  code{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--line);
+       border-radius:4px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <a class="brand" href="/">Donny Automation</a>
+  <nav aria-label="Site">
+    <a href="/#products">Products</a>
+    <a href="/support">Support</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Guide for Shopify stores</div>
+  <h1>Your store search shows unrelated products. Here is why.</h1>
+  <p class="lede">A shopper types water pump and gets the fuel pump too. Shopify's search now looks for related meaning as well as matching words, and it has no switch for that. Here is how to find the cause in your store and what you can change.</p>
+  <p class="src">Disclosure: Donny Automation makes a Shopify search app, Barcove, and publishes this page. Our test ran on December 27, 2026 in our own demo store. Shopify facts come from the Shopify pages linked here. Barcove facts come from our own app.</p>
+</header>
+
+<section id="why">
+  <h2>Why it happens</h2>
+  <p>Shopify's Help Center says its search uses
+  <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-modify-search">semantic understanding</a>: it looks for related words, concepts and categories, not only the words typed.
+  It reads the title, description, product type, category and tags, it needs no setup, and it also covers the products
+  suggested while someone types.</p>
+  <p>The Help Center also says: <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-behavior">"There's no setting that controls how broadly search matches."</a></p>
+  <p>So an unrelated product can turn up for three reasons. Its own text holds the word, it holds a word spelled almost
+  the same, or the search thinks the product is related.</p>
+</section>
+
+<section id="our-test">
+  <h2>What our test showed</h2>
+  <p>We typed these into a demo store with 15 car parts and some sample snowboards, and read Shopify's results page.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Test results"><table>
+    <tr><th scope="col">Typed</th><th scope="col">Shown first</th><th scope="col">Also shown</th></tr>
+    <tr><td>water pump</td><td>Water pump</td><td>Fuel pump module</td></tr>
+    <tr><td>oil filter</td><td>Oil filter</td><td>Cabin air filter</td></tr>
+    <tr><td>front brake pad</td><td>Front brake pad set</td><td>Rear brake pad set, brake rotor</td></tr>
+    <tr><td>coolant pump</td><td>Water pump</td><td>Fuel pump module</td></tr>
+    <tr><td>wheel bearing</td><td>Wheel bolt set (the store has no bearings)</td><td>Nothing else</td></tr>
+  </table></div>
+  <p style="margin-top:14px">In these five searches the right product came first when the store had it, and the extras
+  came after it. <a href="/guides/search-synonyms-gone/">Some other words failed</a>. The fuel pump's title holds pump,
+  but water is nowhere in its title, description, type or tags. It most likely came up because the search saw the two
+  as related.</p>
+</section>
+
+<section id="one-minute-check">
+  <h2>The one-minute check</h2>
+  <p>Search your store for one of your problem words, written like this, with your own words in place of ours:</p>
+  <p><code>title:water AND title:pump</code></p>
+  <ul>
+    <li><strong>The extras are gone:</strong> they came from related meaning, a similar spelling or words outside the
+    title. In our store this left only the water pump.</li>
+    <li><strong>An extra is still there:</strong> its title holds your words. Change the title if it is misleading.</li>
+  </ul>
+  <p>This is a check, not a fix. A search written this way also
+  <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-behavior">turns off typo tolerance and semantic understanding</a>, and shoppers won't type it. Some theme edits
+  <a href="https://community.shopify.com/t/search-function-completely-useless-synonyms-retired/686891">shared in forums</a> add it to every search for you. Test one with misspelled words first, because it can stop them from
+  matching.</p>
+</section>
+
+<section id="free-changes">
+  <h2>Free changes that help</h2>
+  <ol>
+    <li><strong>Read the text of the unrelated product.</strong> Search reads descriptions and tags. Take the word out
+    where it doesn't describe the product, such as a tag copied to a whole collection.</li>
+    <li><strong>Boost the right products.</strong> In the Search &amp; Discovery app, a
+    <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-modify-search">product boost</a> moves a product up for up to ten search terms. It works only while the product is
+    available to buy, and it doesn't take the unrelated ones away.</li>
+    <li><strong>Start with the searches people really make.</strong> The same app has a Search preview page that lists up
+    to 50 top searches from the last 90 days and shows what each one returns.</li>
+    <li><strong>Switch off pages and blog posts</strong> in the app's search settings if those are the clutter.
+    If nothing changes, your theme sets this itself, so ask its developer.</li>
+    <li><strong>Hide products nobody should find.</strong> The
+    <a href="https://help.shopify.com/en/manual/online-store/storefront-search/managing-searchability">Unlisted status or the seo.hidden metafield</a> takes a product out of store search and out of
+    Google. Unlisted also takes it out of your collection pages and product recommendations, so use it only for products
+    that shoppers reach by a direct link.</li>
+  </ol>
+  <p>None of these makes the search stricter. They put the right product higher and remove some of the noise.</p>
+</section>
+
+<section id="barcove">
+  <h2>If you want word matches above the rest: Barcove</h2>
+  <div class="box">
+    <p>If the right product already comes first in your store, you may not need an app. Barcove: SKU Search &amp; Barcode
+    adds its own list above your theme's results. Every word typed has to match the product's text, a synonym you
+    added, or a close misspelling.</p>
+    <ul>
+      <li>In the test above, its list showed only the water pump, only the oil filter and only the front pads.</li>
+      <li>It had no answer for coolant pump or wheel bearing. Your theme's own results show then, as before.</li>
+      <li>For word searches like these, your theme's other results still show below Barcove's list. It does not remove
+      them.</li>
+      <li>For an exact SKU or barcode, a new install shows Barcove's match alone, with a button that brings your theme's
+      list back.</li>
+      <li>It also finds part numbers typed with one wrong character, and pieces of a SKU from four characters.</li>
+    </ul>
+    <p>Plans and a demo store are on its <a href="https://apps.shopify.com/barcove-sku-barcode-search">App Store listing</a>. Other apps work differently. Ask
+    each one whether it hides your theme's results or adds to them.</p>
+  </div>
+  <p style="margin-top:14px">Did your synonyms disappear as well? Read
+  <a href="/guides/search-synonyms-gone/">what still works now that the synonym list is gone</a>.</p>
+</section>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </nav>
+  <p>Shopify is a trademark of Shopify Inc. Donny Automation is not affiliated with or endorsed by Shopify.</p>
+  <p>&copy; 2026 Donny Nguyen, doing business as Donny Automation. Plano, Texas.</p>
+  <p>This page loads no third-party resources, sets no cookies and runs no analytics.</p>
+</footer>
+
+</div>
+</body>
+</html>
