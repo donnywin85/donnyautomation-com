@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial SKU and part number search: what matches, tested</title>
+<meta name="description" content="Last four digits, missing dashes, a wrong digit, a barcode with spaces: 20 part number searches we typed into a test store, what was found, and free fixes.">
+<link rel="canonical" href="https://donnyautomation.com/guides/partial-sku-search/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://donnyautomation.com/guides/partial-sku-search/">
+<meta property="og:title" content="Partial SKU and part number search: what matches, tested">
+<meta property="og:description" content="20 part number searches typed into a test store: what the built-in search finds, what it misses, and free fixes.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Partial SKU and part number search: what a store's search finds, and what it misses","url":"https://donnyautomation.com/guides/partial-sku-search/","datePublished":"2026-12-27","author":{"@type":"Organization","name":"Donny Automation","url":"https://donnyautomation.com/"},"publisher":{"@type":"Organization","name":"Donny Automation","url":"https://donnyautomation.com/"}}
+</script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0d12; --panel:#12151d; --line:#232836;
+    --ink:#e8ecf4; --dim:#a3acbf; --faint:#7a8398; --accent:#7c9cff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover,a:focus-visible{border-bottom-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+       padding:18px 0;border-bottom:1px solid var(--line)}
+  .brand{font-weight:600;color:var(--ink)}
+  .bar nav{display:flex;gap:18px;font-size:15px}
+  .bar nav a{color:var(--dim)}
+  header.hero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--faint)}
+  h1{font-size:clamp(26px,4.6vw,36px);line-height:1.2;font-weight:600;margin:12px 0 14px;letter-spacing:-.02em}
+  .lede{color:var(--dim);font-size:18px;max-width:64ch}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:21px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:600;margin-top:22px}
+  p,li{color:var(--dim)}
+  p+p,ul+p,ol+p{margin-top:12px}
+  ul,ol{padding-left:22px;margin-top:10px}
+  li+li{margin-top:8px}
+  strong{color:var(--ink);font-weight:600}
+  .src{font-size:14px;color:var(--dim);margin-top:14px}
+  .scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+  th{color:var(--ink);font-weight:600;background:var(--panel)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-family:var(--mono);font-size:14px;color:var(--ink);white-space:nowrap}
+  footer{padding:32px 0 56px;color:var(--faint);font-size:13.5px}
+  footer p+p{margin-top:8px}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px}
+  @media(max-width:560px){body{font-size:16px}header.hero{padding:36px 0 24px}}
+  code{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--line);
+       border-radius:4px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <a class="brand" href="/">Donny Automation</a>
+  <nav aria-label="Site">
+    <a href="/#products">Products</a>
+    <a href="/support">Support</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Guide for Shopify stores</div>
+  <h1>Partial SKU and part number search: what a store's search finds, and what it misses</h1>
+  <p class="lede">Shoppers rarely type a part number the way you saved it. They read the last digits off a
+  worn label, leave out the dashes, or swap two digits. We typed each of those into a test store to see which ones
+  the built-in search still finds.</p>
+  <p class="src">Disclosure: Donny Automation makes Barcove, the app in the last column, and publishes this page.
+  Tested on December 26, 2026 in our own Shopify demo store. Your catalog and theme may behave differently, and
+  Shopify can change its search at any time.</p>
+</header>
+
+<section id="short-answer">
+  <h2>The short answer</h2>
+  <ul>
+    <li><strong>These work with no app:</strong> the full SKU, the first characters, a complete group between
+    dashes, and the code typed without its dashes.</li>
+    <li><strong>These find nothing:</strong> the last few digits of a longer group, one wrong digit, two swapped
+    digits, and a barcode typed with spaces.</li>
+  </ul>
+</section>
+
+<section id="test">
+  <h2>What we typed and what came back</h2>
+  <div class="scroll"><table>
+    <tr><th scope="col">Typed</th><th scope="col">Saved as</th><th scope="col">Built-in search</th><th scope="col">Barcove</th></tr>
+    <tr><td>AF-10293</td><td>AF-10293, the full SKU</td><td>Found</td><td>Found</td></tr>
+    <tr><td>WP8812G</td><td>WP-8812-G, no dashes</td><td>Found</td><td>Found</td></tr>
+    <tr><td>WP 8812 G</td><td>WP-8812-G, spaces for dashes</td><td>Found</td><td>Found</td></tr>
+    <tr><td>WP-88</td><td>WP-8812-G, first characters</td><td>Found</td><td>Found</td></tr>
+    <tr><td>60218</td><td>FP-60218-K, a complete middle group</td><td>Found</td><td>Found</td></tr>
+    <tr><td>22-HY</td><td>WB-22-HY, the last two groups</td><td>Found</td><td>Found</td></tr>
+    <tr><td>0293</td><td>AF-10293, last four digits</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>3945</td><td>ALT-13945-R, part of the middle</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>945-R</td><td>ALT-13945-R, the end</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>WP-8821-G</td><td>WP-8812-G, two digits swapped</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>WP-8813-G</td><td>WP-8812-G, one wrong digit</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>WP-881-G</td><td>WP-8812-G, one digit missing</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>850012340027</td><td>The full barcode</td><td>Found</td><td>Found</td></tr>
+    <tr><td>8500 1234 0027</td><td>The same barcode with spaces</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>340027</td><td>The end of that barcode</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>850012340028</td><td>That barcode, last digit wrong</td><td>Nothing</td><td>Found, with one other part</td></tr>
+    <tr><td>10239</td><td>AF-10293, no prefix and two digits swapped</td><td>Nothing</td><td>Nothing</td></tr>
+    <tr><td>0027</td><td>Last four digits of a barcode</td><td>Nothing</td><td>Nothing</td></tr>
+    <tr><td>22R</td><td>SP-22R-IX, a three-character group</td><td>Found, with a leftover test product</td><td>Nothing</td></tr>
+    <tr><td>brakepad</td><td>Brake pads, two words typed as one</td><td>Found</td><td>Nothing</td></tr>
+  </table></div>
+  <p class="src">We typed more codes than this and left out six where a leftover test product in the store could
+  have been the only reason the built-in search found anything. Where Barcove finds nothing, the theme's own results still show.</p>
+</section>
+
+<section id="why">
+  <h2>Why the end of a SKU finds nothing</h2>
+  <p>Shopify's Help Center page <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-behavior">Search behavior</a> explains it. A partial code matches from the
+  first character: the first 3 to 15 characters of a SKU, or the first 3 to 10 of a barcode. A piece from the middle
+  or end only counts when hyphens, slashes or spaces make it a complete group. That is why
+  <code>60218</code> finds FP-60218-K, and <code>0218</code> finds nothing.</p>
+  <p>The same page describes typo tolerance for words, with coffee as its example. In our test a misspelled word
+  (<code>alternater</code>) was found and a mistyped part number was not.</p>
+</section>
+
+<section id="free-fixes">
+  <h2>What you can do without an app</h2>
+  <ol>
+    <li><strong>Break long codes into groups.</strong> By Shopify's rule, a SKU saved as <code>AF-10-293</code>
+    should be found by its last three digits, and one saved as <code>AF-10293</code> is not. The trade is that
+    <code>10293</code> may stop finding it. Try one product first, and leave alone any SKU that is printed on labels
+    or used by orders, supplier feeds or a stock system.</li>
+    <li><strong>Put the short number in a tag.</strong> If buyers use the last four or five digits, add those digits
+    as a tag on the product. Shopify lists tags among the fields it searches.</li>
+    <li><strong>Say what to type.</strong> A line by the search box, such as "Type the part number from the first
+    character", costs nothing and matches how the search works.</li>
+    <li><strong>Don't count on synonyms for this.</strong> Shopify's
+    <a href="https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/search-discovery">developer page on search</a> says it now generates synonyms by itself, and that internal product
+    codes belong in titles, descriptions, tags or boosts.</li>
+  </ol>
+</section>
+
+<section id="test-yours">
+  <h2>Test your own store in two minutes</h2>
+  <ol>
+    <li>Pick a product your customers order by number.</li>
+    <li>Search its full SKU, then its last four digits.</li>
+    <li>Swap two digits and search again.</li>
+    <li>If you use barcodes, type one with spaces the way it is printed.</li>
+  </ol>
+  <p>If all four find the product, you don't need an app for this.</p>
+</section>
+
+<section id="barcove">
+  <h2>If those searches matter to you: Barcove</h2>
+  <div class="box">
+    <p>Barcove: SKU Search &amp; Barcode is our app. It works in the search bar your theme already has, and does the
+    following:</p>
+    <ul>
+      <li>Finds a whole code of five or more characters with one wrong or missing character, or two neighboring
+      characters swapped.</li>
+      <li>Finds a SKU by any piece of four characters or more, and a barcode by any piece of six or more. The piece
+      itself has to be typed correctly.</li>
+      <li>Reads a barcode with or without spaces and dashes.</li>
+      <li>Lists the searches that found nothing, so you can add a synonym.</li>
+    </ul>
+    <p>Plans, pricing and a demo store where you can try a swapped part number are on its
+    <a href="https://apps.shopify.com/barcove-sku-barcode-search">App Store listing</a>.</p>
+  </div>
+  <p>Related: <a href="/guides/sku-search-dropdown/">SKU search works on the results page but not in the dropdown</a> and
+  <a href="/guides/cross-reference-part-numbers/">finding a part by its OEM or cross-reference number</a>.</p>
+</section>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </nav>
+  <p>Shopify is a trademark of Shopify Inc. Donny Automation is not affiliated with or endorsed by Shopify.</p>
+  <p>&copy; 2026 Donny Nguyen, doing business as Donny Automation. Plano, Texas.</p>
+  <p>This page loads no third-party resources, sets no cookies and runs no analytics.</p>
+</footer>
+
+</div>
+</body>
+</html>
