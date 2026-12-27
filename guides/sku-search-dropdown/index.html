@@ -56,7 +56,8 @@
   footer{padding:32px 0 56px;color:var(--faint);font-size:13.5px}
   footer p+p{margin-top:8px}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px}
-  @media(max-width:560px){body{font-size:16px}header.hero{padding:36px 0 24px}}
+  @media(max-width:560px){body{font-size:16px}header.hero{padding:36px 0 24px}
+    table{min-width:0;font-size:13px}th,td{padding:8px 6px}td:first-child{font-size:12px}}
   code{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--line);
        border-radius:4px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
   .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
@@ -146,8 +147,8 @@
   <h2>If the product is not there</h2>
   <ol>
     <li><strong>Search the full SKU first.</strong> If that works and a piece of it doesn't, the piece is the problem.
-    Partial codes match from the first character, and the end of a SKU usually finds nothing. We typed 20 part
-    numbers and barcodes, whole, partial and mistyped, in <a href="/guides/partial-sku-search/">what partial SKU search matches</a>.</li>
+    Partial codes match from the first character, and the end of a SKU usually finds nothing. We ran 20 searches,
+    with whole, partial and mistyped codes, in <a href="/guides/partial-sku-search/">what partial SKU search matches</a>.</li>
     <li><strong>Check the variant's SKU field.</strong> A number kept only in a metafield isn't on Shopify's list of
     searched fields.</li>
     <li><strong>Check that the product is active</strong> and published to your online store.</li>
