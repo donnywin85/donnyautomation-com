@@ -67,7 +67,7 @@
   Plano, Texas, United States. It covers this website and every product listed on it. Each
   product below says what data it actually handles. Where a product has its own, more detailed
   privacy page, that page is linked and also applies.</p>
-  <p class="meta">Effective November 21, 2026; updated December 27, 2026</p>
+  <p class="meta">Effective November 21, 2026; updated December 28, 2026</p>
   <nav class="toc" aria-label="Sections">
     <a href="#short">Short version</a>
     <a href="#site">This website</a>
@@ -119,10 +119,11 @@
   <p>A Shopify app that helps a store's search find products by SKU and barcode.</p>
   <h3>What it reads</h3>
   <p>Through Shopify's Admin API, with the read_products permission only: product titles,
-  descriptions, tags, vendor, product type, variant SKUs and barcodes, the variant
+  page links, main picture links, descriptions, tags, vendor, product type, status, and the dates a product was
+  updated and published; each variant's name, price, stock status, SKU and barcodes; the variant
   metafields a merchant names as extra barcodes, and the product details (product metafields) a
   merchant picks so that search can find them. It does not access customer accounts, orders,
-  addresses or payment details.</p>
+  customer addresses or payment details.</p>
   <h3>What it stores</h3>
   <p>For each store: a search index of those product fields, the store's myshopify domain, the
   access token Shopify issues to the app with its refresh token and expiry, the merchant's
@@ -137,7 +138,9 @@
   <h3>How it is removed</h3>
   <p>When a merchant uninstalls the app, or Shopify sends a shop data erasure request, the
   store's index, synonym groups, picked product details, pinned and hidden products, counts, search
-  words, plan status readings and token are deleted. One referral record is kept so that a referral
+  words, plan status readings and token are deleted. Backup copies of the app's database can still hold
+  deleted data: daily copies for about a week, and a copy made by hand before an update until we delete it.
+  We use them only to restore the app after a failure. One referral record is kept so that a referral
   is counted only once: a one-way fingerprint of the store's domain (not the domain itself), the
   first install date, and any referral code and answer. When a partner earns a referral fee, we also
   keep a record of it (store domain, plan and dates) in our own accounts. We use the store's
@@ -220,7 +223,7 @@
   to ask what data we hold about you, to correct it or to have it deleted. We answer within 30
   days. Clearing your browser's site data removes what StatementLocal and the Self-Publishing
   Calculator keep on your device; uninstalling Barcove deletes its data for your store,
-  apart from the referral records described under Barcove.</p>
+  apart from the referral records and backup copies described under Barcove.</p>
   <p>If you live in a place whose law gives you further privacy rights, such as California, the
   European Economic Area or the United Kingdom, you can use them through the same address.</p>
   <p>These products are for businesses and adults, and are not directed at children under 13.</p>
