@@ -130,11 +130,18 @@
   names on the Pin or hide page and the products shown first or hidden for them, a count of storefront searches per billing period, the plan name, and the words
   shoppers search for, counted per day so the merchant can see what found nothing. Those words are
   not linked to a shopper, device or address, text with an @ sign or a phone number is not stored,
-  and they are deleted after 90 days.</p>
+  and they are deleted after 90 days. The app also stores the date it was first installed in the
+  store, any referral code and any answer to "How did you hear about us" that the merchant enters,
+  and, every few hours, the app plan's status as Shopify reports it (plan name, status, price, start
+  date, trial days).</p>
   <h3>How it is removed</h3>
   <p>When a merchant uninstalls the app, or Shopify sends a shop data erasure request, the
   store's index, synonym groups, picked product details, pinned and hidden products, counts, search
-  words and token are deleted. The app is hosted on Railway in
+  words, plan status readings and token are deleted. One referral record is kept so that a referral
+  is counted only once: a one-way fingerprint of the store's domain (not the domain itself), the
+  first install date, and any referral code and answer. When a partner earns a referral fee, we also
+  keep a record of it (store domain, plan and dates) in our own accounts. We use the store's
+  domain and plan status to work out that fee, and we do not give the partner the store's data. The app is hosted on Railway in
   the United States.</p>
   <p class="src">Full policy: <a href="https://barcove-production.up.railway.app/legal/privacy">Barcove privacy policy</a></p>
 </section>
@@ -212,7 +219,8 @@
   <p>Write to <a href="mailto:donny.nguyen.business@gmail.com">donny.nguyen.business@gmail.com</a>
   to ask what data we hold about you, to correct it or to have it deleted. We answer within 30
   days. Clearing your browser's site data removes what StatementLocal and the Self-Publishing
-  Calculator keep on your device; uninstalling Barcove deletes its data for your store.</p>
+  Calculator keep on your device; uninstalling Barcove deletes its data for your store,
+  apart from the referral records described under Barcove.</p>
   <p>If you live in a place whose law gives you further privacy rights, such as California, the
   European Economic Area or the United Kingdom, you can use them through the same address.</p>
   <p>These products are for businesses and adults, and are not directed at children under 13.</p>
