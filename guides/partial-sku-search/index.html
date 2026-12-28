@@ -81,7 +81,8 @@
   worn label, leave out the dashes, or swap two digits. We typed each of those into a test store to see which ones
   the built-in search still finds.</p>
   <p class="src">Disclosure: Donny Automation makes Barcove, the app in the last column, and publishes this page.
-  Tested on December 26, 2026 in our own Shopify demo store. Your catalog and theme may behave differently, and
+  Tested on December 26, 2026 in our own Shopify demo store. Barcove's result in the last row is from
+  December 27, after an update. Your catalog and theme may behave differently, and
   Shopify can change its search at any time.</p>
 </header>
 
@@ -118,7 +119,7 @@
     <tr><td>10239</td><td>AF-10293, no prefix and two digits swapped</td><td>Nothing</td><td>Nothing</td></tr>
     <tr><td>0027</td><td>Last four digits of a barcode</td><td>Nothing</td><td>Nothing</td></tr>
     <tr><td>22R</td><td>SP-22R-IX, a three-character group</td><td>Found, with a leftover test product</td><td>Nothing</td></tr>
-    <tr><td>brakepad</td><td>Brake pads, two words typed as one</td><td>Found</td><td>Nothing</td></tr>
+    <tr><td>brakepad</td><td>Brake pads, two words typed as one</td><td>Found</td><td>Found (December 27)</td></tr>
   </table></div>
   <p class="src">We typed more codes than this and left out six where a leftover test product in the store could
   have been the only reason the built-in search found anything. Where Barcove finds nothing, the theme's own results still show.</p>
@@ -168,7 +169,7 @@
     <p>Barcove: SKU Search &amp; Barcode is our app. It works in the search bar your theme already has, and does the
     following:</p>
     <ul>
-      <li>Finds a whole code of five or more characters with one wrong or missing character, or two neighboring
+      <li>Finds a whole SKU or barcode of five or more characters with one wrong or missing character, or two neighboring
       characters swapped.</li>
       <li>Finds a SKU by any piece of four characters or more, and a barcode by any piece of six or more. The piece
       itself has to be typed correctly.</li>

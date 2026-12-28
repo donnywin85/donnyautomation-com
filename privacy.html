@@ -119,19 +119,22 @@
   <p>A Shopify app that helps a store's search find products by SKU and barcode.</p>
   <h3>What it reads</h3>
   <p>Through Shopify's Admin API, with the read_products permission only: product titles,
-  descriptions, tags, vendor, product type, variant SKUs and barcodes, and the variant
-  metafields a merchant names as extra barcodes. It does not access customer accounts, orders,
+  descriptions, tags, vendor, product type, variant SKUs and barcodes, the variant
+  metafields a merchant names as extra barcodes, and the product details (product metafields) a
+  merchant picks so that search can find them. It does not access customer accounts, orders,
   addresses or payment details.</p>
   <h3>What it stores</h3>
   <p>For each store: a search index of those product fields, the store's myshopify domain, the
   access token Shopify issues to the app with its refresh token and expiry, the merchant's
-  synonym groups, a count of storefront searches per billing period, the plan name, and the words
+  synonym groups, the names of the product details the merchant picks, the searches the merchant
+  names on the Pin or hide page and the products shown first or hidden for them, a count of storefront searches per billing period, the plan name, and the words
   shoppers search for, counted per day so the merchant can see what found nothing. Those words are
   not linked to a shopper, device or address, text with an @ sign or a phone number is not stored,
   and they are deleted after 90 days.</p>
   <h3>How it is removed</h3>
   <p>When a merchant uninstalls the app, or Shopify sends a shop data erasure request, the
-  store's index, synonym groups, counts, search words and token are deleted. The app is hosted on Railway in
+  store's index, synonym groups, picked product details, pinned and hidden products, counts, search
+  words and token are deleted. The app is hosted on Railway in
   the United States.</p>
   <p class="src">Full policy: <a href="https://barcove-production.up.railway.app/legal/privacy">Barcove privacy policy</a></p>
 </section>
