@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store search doesn't find metafields: how to make them searchable</title>
+<meta name="description" content="In our test, a word saved only in a metafield found nothing in Shopify's search. The free fix with tags, how Shopify Flow can do it for you, and the limits.">
+<link rel="canonical" href="https://donnyautomation.com/guides/search-metafields/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://donnyautomation.com/guides/search-metafields/">
+<meta property="og:title" content="Store search doesn't find metafields: how to make them searchable">
+<meta property="og:description" content="What we tested, the free fix with tags, how to keep it up to date, and where it stops.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Shopify search doesn't find what's in your metafields. Here is what works.","url":"https://donnyautomation.com/guides/search-metafields/","datePublished":"2026-12-28","author":{"@type":"Organization","name":"Donny Automation","url":"https://donnyautomation.com/"},"publisher":{"@type":"Organization","name":"Donny Automation","url":"https://donnyautomation.com/"}}
+</script>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0d12; --panel:#12151d; --line:#232836;
+    --ink:#e8ecf4; --dim:#a3acbf; --faint:#7a8398; --accent:#7c9cff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover,a:focus-visible{border-bottom-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+       padding:18px 0;border-bottom:1px solid var(--line)}
+  .brand{font-weight:600;color:var(--ink)}
+  .bar nav{display:flex;gap:18px;font-size:15px}
+  .bar nav a{color:var(--dim)}
+  header.hero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--faint)}
+  h1{font-size:clamp(26px,4.6vw,36px);line-height:1.2;font-weight:600;margin:12px 0 14px;letter-spacing:-.02em}
+  .lede{color:var(--dim);font-size:18px;max-width:64ch}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:21px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:600;margin-top:22px}
+  p,li{color:var(--dim)}
+  p+p,ul+p,ol+p{margin-top:12px}
+  ul,ol{padding-left:22px;margin-top:10px}
+  li+li{margin-top:8px}
+  strong{color:var(--ink);font-weight:600}
+  .src{font-size:14px;color:var(--dim);margin-top:14px}
+  .scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+  th{color:var(--ink);font-weight:600;background:var(--panel)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-family:var(--mono);font-size:14px;color:var(--ink);white-space:nowrap}
+  footer{padding:32px 0 56px;color:var(--faint);font-size:13.5px}
+  footer p+p{margin-top:8px}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14px}
+  @media(max-width:560px){body{font-size:16px}header.hero{padding:36px 0 24px}
+    table{min-width:0;font-size:13px}th,td{padding:8px 6px}td:first-child{font-size:12px;white-space:normal}}
+  code{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--line);
+       border-radius:4px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <a class="brand" href="/">Donny Automation</a>
+  <nav aria-label="Site">
+    <a href="/#products">Products</a>
+    <a href="/support">Support</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Guide for Shopify stores</div>
+  <h1>Shopify search doesn't find what's in your metafields. Here is what works.</h1>
+  <p class="lede">A metafield is an extra field you add to a product, such as Model or Material. You filled one in, a shopper types what it says, and gets nothing. Here is why, how to fix it for free, and what the free fix can't do.</p>
+  <p class="src">Disclosure: Donny Automation makes a Shopify search app, Barcove, and publishes this page. Our test ran on December 28, 2026 in our own demo store. Shopify facts come from the Shopify pages linked here. Barcove facts come from our own app.</p>
+</header>
+
+<section id="why">
+  <h2>Why it finds nothing</h2>
+  <p>Shopify's Help Center <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-behavior">lists the product fields its search reads</a>: title, description, product
+  type, tags, vendor, variant title, SKU and barcode. Metafields are not on the list. So a model name, a material or a
+  size that you keep only in a metafield can be on the product page and still find nothing when a shopper types it.</p>
+  <p>Filters are a separate thing. Shopify's Search &amp; Discovery app can
+  <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-filters">turn some metafields into filters</a>, but that page doesn't say it makes them searchable.</p>
+</section>
+
+<section id="our-test">
+  <h2>What our test showed</h2>
+  <p>We used made-up words that appear nowhere else in our demo store. We saved them in a text metafield on two car
+  parts, and one in a tag on a third, then searched. The last column is our own app, after we picked that metafield in
+  it.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Test results"><table>
+    <tr><th scope="col">Typed</th><th scope="col">Saved in</th><th scope="col">Shopify search</th><th scope="col">Barcove</th></tr>
+    <tr><td>meridell</td><td>Metafield: Meridell</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>corvanta</td><td>Metafield: Corvanta CX-90</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>cx-90</td><td>The same metafield</td><td>Nothing</td><td>Found</td></tr>
+    <tr><td>cx90</td><td>The same metafield, typed without the dash</td><td>Nothing</td><td>Nothing</td></tr>
+    <tr><td>vantorix</td><td>Tag: Vantorix</td><td>Found</td><td>Found</td></tr>
+  </table></div>
+  <p style="margin-top:14px">Shopify's suggestions while typing gave the same answers for the three words we tried there:
+  nothing for meridell and corvanta, and the right part for vantorix. The tag was found about a minute after we added it.
+  About six minutes after we filled in the metafields, we typed meridell again and it still found nothing. We tested one text
+  metafield that is not used as a filter.</p>
+</section>
+
+<section id="check-yours">
+  <h2>Check your own store</h2>
+  <p>Pick a word that is only in a metafield, not in the title, description or tags. Type it in the search
+  bar of your online store, not in the admin. If that product is not in the results, the fix below is for you. If it is, look for the same word in one of the fields
+  on the list above.</p>
+</section>
+
+<section id="free-fix">
+  <h2>The free fix: put the word in a tag</h2>
+  <p>Tags are on Shopify's list, so a word you copy from the metafield into a tag becomes searchable. For a small catalog,
+  typing them in by hand is enough. Before you start:</p>
+  <ul>
+    <li>A product can have <a href="https://help.shopify.com/en/manual/products/details/tags">up to 250 tags of up to 255 characters</a>. Stores on Shopify Plus have no
+    limit on the number.</li>
+    <li>The same page advises plain letters, numbers and hyphens, and says that some themes show tags to shoppers, for
+    example in filter menus. A tag with other characters, such as a slash or an accent, may not work as you expect in
+    search.</li>
+    <li>The tag is a copy. When you change the metafield, the tag stays as it was.</li>
+  </ul>
+  <p>If a sentence reads better than a tag, put the word in the description. Search reads that too, and shoppers can see
+  it.</p>
+</section>
+
+<section id="flow">
+  <h2>Let Shopify Flow copy it for you</h2>
+  <p><a href="https://help.shopify.com/en/manual/shopify-flow">Shopify Flow</a> is a free app on the Basic, Grow, Advanced and Plus plans. Older answers in forums say
+  it can't react to a metafield. Since <a href="https://changelog.shopify.com/posts/shopify-flow-product-updated-trigger">October 28, 2026</a> it can. From Shopify's own pages, the workflow
+  is:</p>
+  <ol>
+    <li><strong>Start with the <a href="https://help.shopify.com/en/manual/shopify-flow/reference/triggers/product-updated">Product updated</a> trigger.</strong> Under Select product fields, click
+    Select fields and choose <code>metafield.value</code>. Click Select metafield, pick yours, then click Add field.</li>
+    <li><strong>Add the <a href="https://help.shopify.com/en/manual/shopify-flow/reference/actions/add-product-tags">Add product tags</a> action.</strong> In the tag box,
+    <a href="https://help.shopify.com/en/manual/shopify-flow/reference/metafields">click Add a variable</a>, choose product, then metafield (not metafields), and pick yours.</li>
+    <li><strong>Turn it on and change the metafield on one product.</strong> See that the tag appears and that search
+    finds it before you rely on it.</li>
+  </ol>
+  <p>We have not run this workflow ourselves. Reading Shopify's pages, expect these limits:</p>
+  <ul>
+    <li>It runs when the metafield changes, so products you filled in earlier are not tagged until you change them.</li>
+    <li>It doesn't run when you add a new product with the metafield already filled in. Shopify has a separate Product created
+    trigger for new products.</li>
+    <li>Use it for a metafield that holds one text or one number. A list, or a category field such as Color or Material, may
+    not give a usable tag. Type those tags by hand.</li>
+    <li>It gets the new value only. After a change, the old tag stays until you take it off.</li>
+    <li>A value with commas becomes several tags.</li>
+    <li>Another app, or someone editing the product, can overwrite tags. Shopify gives that as a reason why a tag from Flow
+    can go missing.</li>
+  </ul>
+</section>
+
+<section id="other-ways">
+  <h2>Two other ways, and when they fit</h2>
+  <ul>
+    <li><strong>A filter.</strong> If shoppers choose from a few fixed values, such as material or color, a
+    <a href="https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-filters">metafield filter</a> may suit them better than typing. A store can have up to 25 filters.</li>
+    <li><strong>Theme code from a forum.</strong> The author of
+    <a href="https://community.shopify.com/t/need-some-help-with-metafields-in-search-and-a-theme-code-insertion/315754">one shared snippet</a> says it works only on free themes, for 20 products, and for single text
+    metafields whose name starts with custom. An owner with another theme wrote that it didn't work. Try it on a copy of
+    your theme first.</li>
+  </ul>
+</section>
+
+<section id="barcove">
+  <h2>If you'd rather not copy anything: Barcove</h2>
+  <div class="box">
+    <p>If your tags are easy to keep up, you don't need an app. Barcove: SKU Search &amp; Barcode is ours. It reads the
+    product metafields you pick and shows the matches in your theme's own search bar. Every plan has this. The free plan is for
+    up to 500 products.</p>
+    <ul>
+      <li>Open its Product details page, tick up to five product metafields and press Save. None is on until you pick it.</li>
+      <li>It reads text and numbers, single or in a list. It doesn't read measurements, dates, links, colors, or true or
+      false fields. It also can't read category fields such as Color or Material, because those point to an entry kept
+      somewhere else.</li>
+      <li>It finds a word by the whole word or its first letters, and a part number by the whole number. A number of five
+      or more letters and digits is found with or without its dashes. A shorter one, like CX-90 above, needs its dash.</li>
+      <li>Don't count on it to find a number in a metafield by its last digits, or to fix a mistyped one. That help is made
+      for SKUs and barcodes.</li>
+      <li>After you save a product, its details are read again. In our test a changed value was found within a minute. If
+      another app changes many products at once, press Build search index on its Home page.</li>
+      <li>Search doesn't show the metafield, but anyone can find the product by it, so leave private notes out.</li>
+    </ul>
+    <p>Plans and a demo store are on its <a href="https://apps.shopify.com/barcove-sku-barcode-search">App Store listing</a>.</p>
+  </div>
+  <p style="margin-top:14px">Is it a manufacturer's or supplier's number you want found? Read
+  <a href="/guides/cross-reference-part-numbers/">where to keep cross-reference numbers</a>. Do shoppers use another word
+  for the same thing? Read <a href="/guides/search-synonyms-gone/">what to do about the lost synonym list</a>.</p>
+</section>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </nav>
+  <p>Shopify is a trademark of Shopify Inc. Donny Automation is not affiliated with or endorsed by Shopify.</p>
+  <p>&copy; 2026 Donny Nguyen, doing business as Donny Automation. Plano, Texas.</p>
+  <p>This page loads no third-party resources, sets no cookies and runs no analytics.</p>
+</footer>
+
+</div>
+</body>
+</html>
