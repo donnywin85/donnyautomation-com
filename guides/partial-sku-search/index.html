@@ -61,6 +61,12 @@
   code{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--line);
        border-radius:4px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
   .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+  .watch{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;background:var(--panel);
+         border:1px solid var(--line);border-radius:10px}
+  .watch:hover,.watch:focus-visible{border-color:var(--accent)}
+  .watch svg{flex:none}
+  .watch span{color:var(--dim);font-size:15px;line-height:1.5}
+  .watch b{display:block;color:var(--ink);font-size:17px;font-weight:600}
 </style>
 </head>
 <body>
@@ -84,6 +90,10 @@
   Tested on December 26, 2026 in our own Shopify demo store. Barcove's result in the last row is from
   December 27, after an update. Your catalog and theme may behave differently, and
   Shopify can change its search at any time.</p>
+  <a class="watch" href="https://www.youtube.com/watch?v=j_A5UFS-8Xc">
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#7c9cff"/><path d="M19 14l16 10-16 10z" fill="#0b0d12"/></svg>
+    <span><b>Watch the 70-second version</b> Our video: ten part numbers typed into Shopify's search on December 31. Five found the part, five found nothing. Captions and music, no voice. Opens YouTube.</span>
+  </a>
 </header>
 
 <section id="short-answer">

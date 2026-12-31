@@ -61,6 +61,12 @@
   code{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--line);
        border-radius:4px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
   .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+  .watch{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;background:var(--panel);
+         border:1px solid var(--line);border-radius:10px}
+  .watch:hover,.watch:focus-visible{border-color:var(--accent)}
+  .watch svg{flex:none}
+  .watch span{color:var(--dim);font-size:15px;line-height:1.5}
+  .watch b{display:block;color:var(--ink);font-size:17px;font-weight:600}
 </style>
 </head>
 <body>
@@ -79,6 +85,10 @@
   <h1>The synonym list is gone from Search and Discovery. What works instead?</h1>
   <p class="lede">Shopify's Search and Discovery app used to let you say that two words mean the same thing. That list is gone. Before you replace it, check which words you still need: in our test, most everyday words worked without it.</p>
   <p class="src">Disclosure: Donny Automation makes a Shopify search app with a synonym list, Barcove, and publishes this page. Our test ran on December 27, 2026 in our own demo store. Shopify facts come from the Shopify pages linked here. Barcove facts come from our own app.</p>
+  <a class="watch" href="https://www.youtube.com/watch?v=PU9UL_wYcLA">
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#7c9cff"/><path d="M19 14l16 10-16 10z" fill="#0b0d12"/></svg>
+    <span><b>Watch the one-minute version</b> Our video: ten customer words typed on December 31 with no synonym list, and what to do about the three that failed. Captions and music, no voice. Opens YouTube.</span>
+  </a>
 </header>
 
 <section id="what-happened">
